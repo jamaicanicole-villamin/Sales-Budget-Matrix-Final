@@ -1,0 +1,947 @@
+Here is the complete, corrected HTML with that stray `</div>` removed. Your tabs will now work perfectly, keeping the AM section where it belongs!
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SY2026 Operational Budget | Sales Budget Matrix</title>
+<style>
+  :root {
+    --navy: #0f2744;
+    --navy-mid: #1a3a5c;
+    --gold: #d4a017;
+    --gold-light: #f0c040;
+    --gold-pale: #fef9ec;
+    --teal: #0e7c6b;
+    --teal-light: #e1f5f0;
+    --blue: #185fa5;
+    --blue-light: #e6f1fb;
+    --purple: #534ab7;
+    --purple-light: #eeedfe;
+    --amber-light: #faeeda;
+    --amber-dark: #633806;
+    --text: #0b0b0b;
+    --text-sec: #52514e;
+    --text-muted: #898781;
+    --surface: #ffffff;
+    --s1: #f8f7f4;
+    --s2: #f2f0eb;
+    --border: rgba(11,11,11,0.10);
+    --border-s: rgba(11,11,11,0.20);
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: var(--s1); color: var(--text); font-size: 15px; line-height: 1.6; }
+
+  /* Hero */
+  .hero { background: var(--navy); color: white; padding: 2.75rem 2.5rem 2.25rem; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-light); margin-bottom: .6rem; }
+  .hero h1 { font-size: 1.85rem; font-weight: 700; line-height: 1.2; margin-bottom: .4rem; }
+  .hero-sub { font-size: .95rem; color: rgba(255,255,255,.6); max-width: 560px; margin-bottom: 1.75rem; }
+  .hero-stats { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .hs-num { font-size: 1.6rem; font-weight: 700; color: var(--gold-light); display: block; }
+  .hs-lbl { font-size: 11px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .06em; }
+  .hs-sep { width: 1.5px; background: rgba(255,255,255,.15); align-self: stretch; }
+
+  /* Summary bar */
+  .sum-bar { background: var(--navy-mid); color: white; padding: 1.1rem 2.5rem; display: flex; flex-direction: column; gap: 0; }
+  .sum-row { display: flex; gap: 0; align-items: stretch; }
+  .sum-row + .sum-row { border-top: 1px solid rgba(255,255,255,.08); margin-top: .75rem; padding-top: .75rem; }
+  .sb-item { padding-right: 2rem; }
+  .sb-lbl { font-size: 11px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 1px; }
+  .sb-val { font-size: 1.15rem; font-weight: 700; color: var(--gold-light); font-variant-numeric: tabular-nums; }
+  .sb-sep { width: 1px; background: rgba(255,255,255,.15); align-self: stretch; margin-right: 2rem; }
+
+  /* Section */
+  .sec { padding: 2.25rem 2.5rem 0; }
+  .sec-label { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
+  .sec-badge { width: 27px; height: 27px; background: var(--navy); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .sec-title { font-size: 1.05rem; font-weight: 600; color: var(--navy); }
+  .role-pill { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: .04em; margin-left: auto; }
+  .pill-ao   { background: var(--blue-light);   color: #0c447c; }
+  .pill-am   { background: var(--purple-light);  color: #26215c; }
+  .pill-cso  { background: var(--teal-light);    color: #04342c; }
+  .pill-cstl { background: var(--amber-light);   color: var(--amber-dark); }
+
+  /* Card */
+  .card { background: var(--surface); border: .5px solid var(--border); border-radius: 12px; padding: 1.2rem 1.5rem; margin-bottom: .9rem; }
+  .card-hd { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; gap: 1rem; }
+  .card-title { font-size: .88rem; font-weight: 600; color: var(--navy); }
+  .card-desc  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Formula note */
+  .fnote { background: var(--gold-pale); border-left: 3px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0; padding: .65rem 1rem; font-size: 12px; color: #7a5500; margin-bottom: 1rem; }
+
+  /* Metrics */
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .metric { background: var(--s1); border-radius: var(--radius); padding: .9rem 1rem; }
+  .m-lbl { font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 5px; }
+  .m-val { font-size: 1.35rem; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .m-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .m-blue    { background: var(--blue-light);   } .m-blue    .m-val { color: var(--blue);    }
+  .m-purple { background: var(--purple-light); } .m-purple .m-val { color: var(--purple); }
+  .m-teal    { background: var(--teal-light);   } .m-teal    .m-val { color: var(--teal);    }
+  .m-gold    { background: var(--gold-pale);    } .m-gold    .m-val { color: #7a5500;        }
+
+  /* Seeding tiers */
+  .tier { display: flex; align-items: center; gap: 1rem; padding: .7rem 0; border-bottom: .5px solid var(--border); }
+  .tier:last-child { border-bottom: none; }
+  .tier-tag { font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; min-width: 88px; text-align: center; }
+  .t-ss12 { background: var(--blue-light);   color: #0c447c; }
+  .t-ss34 { background: var(--purple-light); color: #26215c; }
+  .t-ss56 { background: var(--teal-light);   color: #04342c; }
+  .tier-lbl { font-size: 13px; color: var(--text-sec); flex: 1; }
+  .tier-amt { font-size: 13px; font-weight: 600; color: var(--navy); min-width: 170px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { background: var(--s2); padding: 8px 11px; font-weight: 600; color: var(--text-sec); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; border-bottom: .5px solid var(--border); white-space: nowrap; }
+  thead th:not(:first-child) { text-align: right; }
+  tbody td { padding: 9px 11px; border-bottom: .5px solid var(--border); }
+  tbody td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr:last-child td { border-bottom: none; font-weight: 700; background: var(--s2); color: var(--navy); }
+  tbody tr:hover:not(:last-child) td { background: var(--s1); }
+  .rname { font-weight: 500; color: var(--navy); }
+
+  /* Staff cards */
+  .staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
+  .staff-card { background: var(--surface); border: .5px solid var(--border); border-radius: var(--radius); padding: 10px 13px; display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .av-cso  { background: var(--teal-light);   color: #04342c; }
+  .av-cstl { background: var(--amber-light);  color: var(--amber-dark); }
+  .st-info { flex: 1; min-width: 0; }
+  .st-name { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st-area { font-size: 11px; color: var(--text-muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st-bud  { text-align: right; flex-shrink: 0; }
+  .st-yr   { font-size: 12.5px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .st-mo   { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .rg-head { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); padding: .9rem 0 .4rem; border-bottom: .5px solid var(--border); margin-bottom: .4rem; grid-column: 1/-1; }
+
+  /* Filter select */
+  .filter-sel { height: 33px; border-radius: 6px; border: .5px solid var(--border-s); padding: 0 10px; font-size: 13px; background: white; color: var(--text); cursor: pointer; }
+
+  /* Chart */
+  .chart-wrap { position: relative; width: 100%; margin-top: 1.25rem; }
+
+  /* Divider */
+  .divider { height: .5px; background: var(--border); margin: 2rem 2.5rem 0; }
+
+  /* Footer */
+  footer { background: var(--navy); color: rgba(255,255,255,.45); text-align: center; padding: 1.1rem; font-size: 12px; margin-top: 2.5rem; }
+  footer strong { color: rgba(255,255,255,.8); }
+
+  /* Print btn */
+  .print-btn { position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--navy); color: white; border: none; padding: 9px 16px; border-radius: 40px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; z-index: 100; }
+  .print-btn:hover { background: #1e4976; }
+  @media print { .print-btn { display: none; } body { background: white; } }
+  @media (max-width: 600px) { .hero h1 { font-size: 1.4rem; } .sec { padding: 1.5rem 1rem 0; } .divider { margin: 1.5rem 1rem 0; } .sum-bar { padding: 1rem; gap: 1rem; } }
+
+  /* Tab navigation */
+  .tab-nav { background: var(--navy-mid); padding: 0 2.5rem; display: flex; gap: 0; border-bottom: 2px solid rgba(255,255,255,.08); }
+  .tab-btn {
+    padding: .9rem 1.6rem;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,.5);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color .18s, border-color .18s;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .tab-btn:hover { color: rgba(255,255,255,.85); }
+  .tab-btn.active { color: var(--gold-light); border-bottom-color: var(--gold-light); }
+  .tab-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.12);
+    color: inherit;
+    letter-spacing: .05em;
+  }
+  .tab-btn.active .tab-badge { background: rgba(212,160,23,.25); color: var(--gold-light); }
+
+  /* Tab panels */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">SY2026 Operational Budget Presentation — Head Sales</div>
+  <h1>Sales Budget Allocation Matrix</h1>
+  <p class="hero-sub">Computed budget per role based on approved Budget Matrix. Covers CAC (AO, AM, Head) and OPEX (CSO, CSTL) across all 10 regions.</p>
+  <div class="hero-stats">
+    <div><span class="hs-num">₱30,000,000 (30M)</span><span class="hs-lbl">Total Budget</span></div>
+    <div class="hs-sep"></div>
+    <div><span class="hs-num">60% / 40%</span><span class="hs-lbl">CAC / OPEX Split</span></div>
+  </div>
+</div>
+
+<div class="sum-bar">
+  <div class="sum-row">
+    <div class="sb-item"><div class="sb-lbl">CAC Fund (60%)</div><div class="sb-val">₱18,000,000</div></div>
+    <div class="sb-sep"></div>
+    <div class="sb-item"><div class="sb-lbl">CAC AO</div><div class="sb-val">₱13,500,000</div></div>
+    <div class="sb-sep"></div>
+    <div class="sb-item"><div class="sb-lbl">CAC AM</div><div class="sb-val">₱3,600,000</div></div>
+    <div class="sb-sep"></div>
+    <div class="sb-item"><div class="sb-lbl">CAC Head</div><div class="sb-val">₱900,000</div></div>
+  </div>
+  <div class="sum-row">
+    <div class="sb-item"><div class="sb-lbl">OPEX Fund (40%)</div><div class="sb-val">₱12,000,000</div></div>
+    <div class="sb-sep"></div>
+    <div class="sb-item"><div class="sb-lbl">OPEX CSO</div><div class="sb-val">₱8,250,000</div></div>
+    <div class="sb-sep"></div>
+    <div class="sb-item"><div class="sb-lbl">OPEX CSTL</div><div class="sb-val">₱3,000,000</div></div>
+    <div class="sb-sep"></div>
+    <div class="sb-item"><div class="sb-lbl">OPEX Head</div><div class="sb-val">₱750,000</div></div>
+  </div>
+</div>
+
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('cac', this)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    CAC Budget
+    <span class="tab-badge">AO · AM</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('opex', this)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+    OPEX Budget
+    <span class="tab-badge">CSO · CSTL</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('governance', this)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Approval Governance
+    <span class="tab-badge">Tiers</span>
+  </button>
+</div>
+
+<div class="tab-panel active" id="panel-cac">
+<div class="sec">
+  <div class="sec-label">
+    <div class="sec-badge">1</div>
+    <div class="sec-title">CAC AO — Account Officer Budget</div>
+    <span class="role-pill pill-ao">AO</span>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <div>
+        <div class="card-title">Configuration (from sheet: Budget Matrix Automation (AO))</div>
+        <div class="card-desc">Based on Seeding Target × CAC % (0.75%). Seeding tiers applied across all regions.</div>
+      </div>
+    </div>
+    <div class="fnote">
+      <strong>Formula:</strong> Target New School Revenue = Total Seeding Target × 10% (Trend) = ₱105M &nbsp;·&nbsp; Regional CAC Budget = Seeding Target × 0.75% &nbsp;·&nbsp; Seeding Amount = Seeding Target × Region Seeding % &nbsp;·&nbsp; SS1–SS2 = 5% | SS3–SS4 = 35% | SS5–SS6 = 60%
+    </div>
+    <div class="metrics">
+      <div class="metric m-gold">
+        <div class="m-lbl">Total Seeding Target</div>
+        <div class="m-val">₱1,050,000,000</div>
+        <div class="m-sub">New school pipeline</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Target New School Revenue</div>
+        <div class="m-val">₱105,000,000</div>
+        <div class="m-sub">10% trend of target</div>
+      </div>
+      <div class="metric m-blue">
+        <div class="m-lbl">AO CAC Fund (0.75%)</div>
+        <div class="m-val">₱13,500,000</div>
+        <div class="m-sub">= Seeding Target × 0.75%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <div>
+        <div class="card-title">Seeding Allocation Tiers — Total AO CAC ₱13,500,000</div>
+        <div class="card-desc">Applied nationwide on the total AO CAC fund by school subscription stage</div>
+      </div>
+    </div>
+    <div class="tier">
+      <span class="tier-tag t-ss12">SS1 – SS2</span>
+      <span class="tier-lbl">Early-stage subscriber schools &nbsp;(5%)</span>
+      <span class="tier-amt">₱675,000</span>
+    </div>
+    <div class="tier">
+      <span class="tier-tag t-ss34">SS3 – SS4</span>
+      <span class="tier-lbl">Mid-stage subscriber schools &nbsp;(35%)</span>
+      <span class="tier-amt">₱4,725,000</span>
+    </div>
+    <div class="tier">
+      <span class="tier-tag t-ss56">SS5 – SS6</span>
+      <span class="tier-lbl">Mature subscriber schools &nbsp;(60%)</span>
+      <span class="tier-amt">₱8,100,000</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <div>
+        <div class="card-title">Seeding CAC — Regional Distribution (Variable % per region)</div>
+        <div class="card-desc">Uses each region's actual CAC % from the AO sheet. Regional Budget = Seeding Amount × Seeding CAC %. Per AO Baseline = Regional Budget ÷ No. of AOs.</div>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Region</th>
+            <th>Seeding %</th>
+            <th>Seeding Amount</th>
+            <th>Regional Budget (Upper Limit)</th>
+            <th>No. of AOs</th>
+            <th>Per AO Baseline</th>
+            <th>SS1–SS2 (5%)</th>
+            <th>SS3–SS4 (35%)</th>
+            <th>SS5–SS6 (60%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="rname">1. North Luzon</td><td>7.18%</td><td>₱75,390,000</td><td>₱969,300</td><td>4</td><td>₱12,116</td><td>₱48,465</td><td>₱339,255</td><td>₱581,580</td></tr>
+          <tr><td class="rname">2. Central Luzon</td><td>2.66%</td><td>₱27,930,000</td><td>₱359,100</td><td>6</td><td>₱2,993</td><td>₱17,955</td><td>₱125,685</td><td>₱215,460</td></tr>
+          <tr><td class="rname">3. NCRR</td><td>6.00%</td><td>₱63,000,000</td><td>₱810,000</td><td>3</td><td>₱13,500</td><td>₱40,500</td><td>₱283,500</td><td>₱486,000</td></tr>
+          <tr><td class="rname">4. NCR South</td><td>6.00%</td><td>₱63,000,000</td><td>₱810,000</td><td>3</td><td>₱13,500</td><td>₱40,500</td><td>₱283,500</td><td>₱486,000</td></tr>
+          <tr><td class="rname">5b. Quezon4B-Bicol</td><td>5.56%</td><td>₱58,380,000</td><td>₱750,600</td><td>6</td><td>₱6,255</td><td>₱37,530</td><td>₱262,710</td><td>₱450,360</td></tr>
+          <tr><td class="rname">5a. CaLaBa</td><td>4.56%</td><td>₱47,880,000</td><td>₱615,600</td><td>1</td><td>₱30,780</td><td>₱30,780</td><td>₱215,460</td><td>₱369,360</td></tr>
+          <tr><td class="rname">6. Western Visayas</td><td>11.76%</td><td>₱123,480,000</td><td>₱1,587,600</td><td>3</td><td>₱26,460</td><td>₱79,380</td><td>₱555,660</td><td>₱952,560</td></tr>
+          <tr><td class="rname">7. Eastern Visayas</td><td>4.32%</td><td>₱45,360,000</td><td>₱583,200</td><td>4</td><td>₱7,290</td><td>₱29,160</td><td>₱204,120</td><td>₱349,920</td></tr>
+          <tr><td class="rname">8. North Mindanao</td><td>40.44%</td><td>₱424,620,000</td><td>₱5,459,400</td><td>3</td><td>₱90,990</td><td>₱272,970</td><td>₱1,910,790</td><td>₱3,275,640</td></tr>
+          <tr><td class="rname">9. South Mindanao</td><td>11.52%</td><td>₱120,960,000</td><td>₱1,555,200</td><td>3</td><td>₱25,920</td><td>₱77,760</td><td>₱544,320</td><td>₱933,120</td></tr>
+          <tr><td>TOTAL</td><td>100.00%</td><td>₱1,050,000,000</td><td>₱13,500,000</td><td>36</td><td>—</td><td>₱675,000</td><td>₱4,725,000</td><td>₱8,100,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec">
+  <div class="sec-label">
+    <div class="sec-badge">2</div>
+    <div class="sec-title">CAC AM — Area Manager Budget</div>
+    <span class="role-pill pill-am">AM</span>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <div>
+        <div class="card-title">Configuration (from sheet: Budget Matrix Automation (AM))</div>
+        <div class="card-desc">Based on Seeding Target × CAC % (0.34%). Seeding tiers applied across all regions.</div>
+      </div>
+    </div>
+    <div class="fnote">
+      <strong>Formula:</strong> Target New School Revenue = Total Seeding Target × 10% (Trend) = ₱105M &nbsp;·&nbsp; Regional CAC Budget = Seeding Target × 0.34% &nbsp;·&nbsp; Seeding Amount = Seeding Target × Region Seeding % &nbsp;·&nbsp; SS1–SS2 = 5% | SS3–SS4 = 35% | SS5–SS6 = 60%
+    </div>
+    <div class="metrics">
+      <div class="metric m-gold">
+        <div class="m-lbl">Total Seeding Target</div>
+        <div class="m-val">₱1,050,000,000</div>
+        <div class="m-sub">New school pipeline</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Target New School Revenue</div>
+        <div class="m-val">₱105,000,000</div>
+        <div class="m-sub">10% trend of target</div>
+      </div>
+      <div class="metric m-purple">
+        <div class="m-lbl">AM CAC Fund (0.20%)</div>
+        <div class="m-val">₱3,600,000</div>
+        <div class="m-sub">= Seeding Target × 0.34%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <div>
+        <div class="card-title">Fixed CAC — AM Regional Budget (0.20%)</div>
+        <div class="card-desc">Seeding amount per region based on the AM sheet's fixed regional % allocation, AM CAC at 0.20%</div>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Region</th>
+            <th>Seeding %</th>
+            <th>Seeding Amount</th>
+            <th>Regional Budget</th>
+            <th>SS1–SS2 (5%)</th>
+            <th>SS3–SS4 (35%)</th>
+            <th>SS5–SS6 (60%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="rname">1. North Luzon</td><td>7.18%</td><td>₱75,390,000</td><td>₱258,480</td><td>₱12,924</td><td>₱90,468</td><td>₱155,088</td></tr>
+          <tr><td class="rname">2. Central Luzon</td><td>2.66%</td><td>₱27,930,000</td><td>₱95,760</td><td>₱4,788</td><td>₱33,516</td><td>₱57,456</td></tr>
+          <tr><td class="rname">3. NCRR</td><td>6.00%</td><td>₱63,000,000</td><td>₱216,000</td><td>₱10,800</td><td>₱75,600</td><td>₱129,600</td></tr>
+          <tr><td class="rname">4. NCR South</td><td>6.00%</td><td>₱63,000,000</td><td>₱216,000</td><td>₱10,800</td><td>₱75,600</td><td>₱129,600</td></tr>
+          <tr><td class="rname">5b. Quezon4B-Bicol</td><td>5.56%</td><td>₱58,380,000</td><td>₱200,160</td><td>₱10,008</td><td>₱70,056</td><td>₱120,096</td></tr>
+          <tr><td class="rname">5a. CaLaBa</td><td>4.56%</td><td>₱47,880,000</td><td>₱164,160</td><td>₱8,208</td><td>₱57,456</td><td>₱98,496</td></tr>
+          <tr><td class="rname">6. Western Visayas</td><td>11.76%</td><td>₱123,480,000</td><td>₱423,360</td><td>₱21,168</td><td>₱148,176</td><td>₱254,016</td></tr>
+          <tr><td class="rname">7. Eastern Visayas</td><td>4.32%</td><td>₱45,360,000</td><td>₱155,520</td><td>₱7,776</td><td>₱54,432</td><td>₱93,312</td></tr>
+          <tr><td class="rname">8. North Mindanao</td><td>40.44%</td><td>₱424,620,000</td><td>₱1,455,840</td><td>₱72,792</td><td>₱509,544</td><td>₱873,504</td></tr>
+          <tr><td class="rname">9. South Mindanao</td><td>11.52%</td><td>₱120,960,000</td><td>₱414,720</td><td>₱20,736</td><td>₱145,152</td><td>₱248,832</td></tr>
+          <tr><td>TOTAL</td><td>100.00%</td><td>₱1,050,000,000</td><td>₱3,600,000</td><td>₱180,000</td><td>₱1,260,000</td><td>₱2,160,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div style="padding-bottom: 2.5rem;"></div>
+
+</div><div class="tab-panel" id="panel-opex">
+
+<div style="background:var(--teal-light);border-left:3px solid var(--teal);border-radius:0 var(--radius) var(--radius) 0;padding:.75rem 1.25rem;margin:1.5rem 2.5rem 0;font-size:13px;color:#04342c;">
+  <strong>How OPEX budgets are totalled</strong><br>
+  <span style="display:inline-block;margin-top:.35rem;line-height:1.7;">
+    <strong>CSO ₱8,250,000:</strong> ₱4,350,000 (median-based distribution pool) + ₱3,900,000 (₱5,000 fixed base × 65 CSOs × 12 months).<br>
+    <strong>CSTL ₱3,000,000:</strong> ₱1,200,000 (revenue allocation pool) + ₱1,800,000 (₱10,000 fixed base × 15 CSTLs × 12 months).
+  </span>
+</div>
+
+<div class="sec">
+  <div class="sec-label">
+    <div class="sec-badge">3</div>
+    <div class="sec-title">OPEX CSO — Client Support Officer</div>
+    <span class="role-pill pill-cso">CSO</span>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <div>
+        <div class="card-title">Configuration (from sheet: CSO)</div>
+        <div class="card-desc">CSO budgets are computed using a Median-based distribution tied to client school revenue. The monthly budget already includes the ₱5,000 fixed base. Annual pool = ₱5,350,000.</div>
+      </div>
+    </div>
+    <div class="fnote">
+      <strong>Formula:</strong> Median Distribution % × ₱5,350,000 = Yearly Budget &nbsp;·&nbsp; Monthly Budget = (Yearly ÷ 12) + ₱5,000 fixed base (already included in monthly figure)
+    </div>
+    <div class="metrics">
+
+      <div class="metric">
+        <div class="m-lbl">Total Monthly Pool</div>
+        <div class="m-val">₱8,250,000</div>
+        <div class="m-sub">Incl. ₱5k base per CSO</div>
+      </div>
+      <div class="metric m-teal">
+        <div class="m-lbl">Annual CSO Pool</div>
+        <div class="m-val">₱4,350,000</div>
+        <div class="m-sub">Median-based distribution</div>
+      </div>
+      <div class="metric m-teal">
+        <div class="m-lbl">Fixed Monthly Base</div>
+        <div class="m-val">₱5,000 (₱3,900,000) </div>
+        <div class="m-sub">Per CSO, already in monthly</div>
+      </div>
+
+      <div class="metric">
+        <div class="m-lbl">Active CSOs</div>
+        <div class="m-val">65</div>
+        <div class="m-sub">Across all regions</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <div>
+        <div class="card-title">CSO Individual Budget — All Staff</div>
+        <div class="card-desc">Yearly = Median Distribution % × ₱5,350,000. Monthly = (Yearly ÷ 12) + ₱5,000 fixed base (already included). Sorted by region.</div>
+      </div>
+      <select class="filter-sel" id="cso-filter">
+        <option value="all">All Regions</option>
+        <option value="1. North Luzon">1. North Luzon</option>
+        <option value="2. Central Luzon">2. Central Luzon</option>
+        <option value="3. NCR R">3. NCR R</option>
+        <option value="4. NCR South">4. NCR South</option>
+        <option value="5a. CaLaBa">5a. CaLaBa</option>
+        <option value="5b. Quezon4B-Bicol">5b. Quezon4B-Bicol</option>
+        <option value="6. Western Visayas">6. Western Visayas</option>
+        <option value="7. Central + Eastern Visayas">7. Central + Eastern Visayas</option>
+        <option value="8. North Mindanao">8. North Mindanao</option>
+        <option value="9. South Mindanao">9. South Mindanao</option>
+      </select>
+    </div>
+    <div class="staff-grid" id="cso-grid"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="sec" style="padding-bottom:2.5rem;">
+  <div class="sec-label">
+    <div class="sec-badge">4</div>
+    <div class="sec-title">OPEX CSTL — Client Support Team Leader</div>
+    <span class="role-pill pill-cstl">CSTL</span>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <div>
+        <div class="card-title">Configuration (from sheet: CSTL)</div>
+        <div class="card-desc">Each CSTL receives a share proportional to their supervised revenue allocation from the ₱1,200,000 total pool. Monthly = (Yearly ÷ 12) + ₱10,000 fixed base.</div>
+      </div>
+    </div>
+    <div class="fnote">
+      <strong>Formula:</strong> Revenue Allocation % = CSTL's Supervised Revenue ÷ Total Revenue (₱375,014,740) &nbsp;·&nbsp; Yearly Budget = Revenue Allocation % × ₱1,200,000 &nbsp;·&nbsp; Monthly = (Yearly ÷ 12) + ₱10,000 fixed
+    </div>
+    <div class="metrics">
+      <div class="metric m-gold">
+        <div class="m-lbl">Annual CSTL Pool</div>
+        <div class="m-val">₱1,200,000</div>
+        <div class="m-sub">Revenue allocation-based</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Total Monthly Pool</div>
+        <div class="m-val">₱250,000</div>
+        <div class="m-sub">Variable + ₱10k × 15 CSTLs</div>
+      </div>
+      <div class="metric m-gold">
+        <div class="m-lbl">Fixed Monthly Base</div>
+        <div class="m-val">₱10,000</div>
+        <div class="m-sub">Per CSTL per month</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Active CSTLs</div>
+        <div class="m-val">15</div>
+        <div class="m-sub">Nationwide</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <div>
+        <div class="card-title">CSTL Individual Budget — All Team Leaders</div>
+        <div class="card-desc">From CSTL sheet: Revenue Allocation % drives yearly share. Total monthly includes ₱10,000 fixed base.</div>
+      </div>
+    </div>
+    <div class="staff-grid" id="cstl-grid"></div>
+  </div>
+
+  <div class="card" style="margin-top:.9rem;">
+    <div class="card-hd">
+      <div>
+        <div class="card-title">CSTL Regional Summary</div>
+        <div class="card-desc">Aggregated from CSTL sheet — revenue allocation and budget per region</div>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Region</th>
+            <th>No. of CSTLs</th>
+            <th>Revenue Allocation</th>
+            <th>Alloc. %</th>
+            <th>Yearly Budget (excl. ₱10k)</th>
+            <th>Monthly (incl. ₱10k)</th>
+            <th>Total Monthly</th>
+          </tr>
+        </thead>
+        <tbody id="cstl-region-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><footer>
+  <strong>SY2026 Sales Budget Matrix</strong> &nbsp;·&nbsp; Prepared for Head Sales Presentation &nbsp;·&nbsp; Data sourced from: Sheet6, Budget Matrix Automation (AO), Budget Matrix Automation (AM), CSO, CSTL &nbsp;·&nbsp; ₱555M Nationwide Target · ₱30M Total Budget
+</footer>
+
+<button class="print-btn" onclick="window.print()">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+  Print / Export PDF
+</button>
+
+<script>
+// ── Exact data from the 5 sheets ─────────────────────────────────────────────
+
+// CSO sheet: cols 7=name, 0=team, 10=schools, 9=revenue, 11=medianDist, 12=yearlyBudget, 13=monthlyBudget, 14=totalBudget
+const CSO = [
+  { name:'Augie Reeve V. Arzaga',         team:'1. North Luzon',               schools:1,  revenue:405000,    yearlyBudget:42189.88,   monthlyBudget:8515.82,    totalBudget:8515.82 },
+  { name:'Angelyn Mae M. Bautista',        team:'1. North Luzon',               schools:6,  revenue:2987500,   yearlyBudget:62085.44,   monthlyBudget:10173.79,   totalBudget:10173.79 },
+  { name:'Arvin Jo D. Manuel',             team:'1. North Luzon',               schools:3,  revenue:756500,    yearlyBudget:120856.09,  monthlyBudget:15071.34,   totalBudget:15071.34 },
+  { name:'Karen Lee J. Gammad',            team:'1. North Luzon',               schools:4,  revenue:2502250,   yearlyBudget:45153.05,   monthlyBudget:8762.75,    totalBudget:8762.75 },
+  { name:'Sam Alvin P. Salonga',           team:'1. North Luzon',               schools:9,  revenue:4040000,   yearlyBudget:45153.05,   monthlyBudget:8762.75,    totalBudget:8762.75 },
+  { name:'Lucy P. Paloma',                 team:'2. Central Luzon',             schools:12, revenue:4036715,   yearlyBudget:5644.13,    monthlyBudget:5470.34,    totalBudget:5470.34 },
+  { name:'Kimberly Nicole C. Miranda',     team:'2. Central Luzon',             schools:18, revenue:5181550,   yearlyBudget:20149.55,   monthlyBudget:6679.13,    totalBudget:6679.13 },
+  { name:'Renz Ivan A. Manaloto',          team:'2. Central Luzon',             schools:5,  revenue:5000000,   yearlyBudget:50797.18,   monthlyBudget:9233.10,    totalBudget:9233.10 },
+  { name:'Darlene Joy S. Villa',           team:'2. Central Luzon',             schools:11, revenue:4954950,   yearlyBudget:16932.39,   monthlyBudget:6411.03,    totalBudget:6411.03 },
+  { name:'Julius Ceasar F. Andaya',        team:'2. Central Luzon',             schools:15, revenue:5356000,   yearlyBudget:14110.33,   monthlyBudget:6175.86,    totalBudget:6175.86 },
+  { name:'John Khyle David B. Villanueva', team:'2. Central Luzon',             schools:9,  revenue:3239150,   yearlyBudget:11288.26,   monthlyBudget:5940.69,    totalBudget:5940.69 },
+  { name:'Daniel C. Manacob',              team:'3. NCR R',                     schools:14, revenue:4512750,   yearlyBudget:12699.29,   monthlyBudget:6058.27,    totalBudget:6058.27 },
+  { name:'Francheska M. Tiquia',           team:'3. NCR R',                     schools:9,  revenue:8341000,   yearlyBudget:97251.91,   monthlyBudget:13104.33,   totalBudget:13104.33 },
+  { name:'John Terry M. Orbigoso',         team:'3. NCR R',                     schools:6,  revenue:1747500,   yearlyBudget:8466.20,    monthlyBudget:5705.52,    totalBudget:5705.52 },
+  { name:'Jan Ivan S. Catangay',           team:'3. NCR R',                     schools:1,  revenue:535500,    yearlyBudget:7055.16,    monthlyBudget:5587.93,    totalBudget:5587.93 },
+  { name:'Tomy C. Raña',                   team:'3. NCR R',                     schools:5,  revenue:1866500,   yearlyBudget:8466.20,    monthlyBudget:5705.52,    totalBudget:5705.52 },
+  { name:'Anna Patricia N. Bagtas',        team:'3. NCR R',                     schools:11, revenue:6581650,   yearlyBudget:14110.33,   monthlyBudget:6175.86,    totalBudget:6175.86 },
+  { name:'Ma. Naomi F. Santos',            team:'4. NCR South',                 schools:2,  revenue:52000,     yearlyBudget:2822.07,    monthlyBudget:5235.17,    totalBudget:5235.17 },
+  { name:'Maila de Guzoman',               team:'5a. CaLaBa',                   schools:9,  revenue:12935000,  yearlyBudget:16932.39,   monthlyBudget:6411.03,    totalBudget:6411.03 },
+  { name:'Darlene Pearl Cofreros',         team:'5a. CaLaBa',                   schools:8,  revenue:4087500,   yearlyBudget:9877.23,    monthlyBudget:5823.10,    totalBudget:5823.10 },
+  { name:'Aeron Ramos',                    team:'5a. CaLaBa',                   schools:7,  revenue:5862400,   yearlyBudget:5644.13,    monthlyBudget:5470.34,    totalBudget:5470.34 },
+  { name:'Edelyn Gayeta',                  team:'5a. CaLaBa',                   schools:10, revenue:8412500,   yearlyBudget:16932.39,   monthlyBudget:6411.03,    totalBudget:6411.03 },
+  { name:'Roger Carlo Carino',             team:'5a. CaLaBa',                   schools:5,  revenue:5317500,   yearlyBudget:18343.43,   monthlyBudget:6528.62,    totalBudget:6528.62 },
+  { name:'Briggs Jerome Hidalgo',          team:'5a. CaLaBa',                   schools:13, revenue:6357500,   yearlyBudget:19754.46,   monthlyBudget:6646.20,    totalBudget:6646.20 },
+  { name:'Jaira Mae Bautista',             team:'5a. CaLaBa',                   schools:12, revenue:8506000,   yearlyBudget:19754.46,   monthlyBudget:6646.20,    totalBudget:6646.20 },
+  { name:'Alvin C. Conejos',               team:'5a. CaLaBa',                   schools:10, revenue:3276000,   yearlyBudget:60039.44,   monthlyBudget:10003.29,   totalBudget:10003.29 },
+  { name:'Juliet Franco',                  team:'5a. CaLaBa',                   schools:13, revenue:5895000,   yearlyBudget:14110.33,   monthlyBudget:6175.86,    totalBudget:6175.86 },
+  { name:'Arnold Lumban',                  team:'5a. CaLaBa',                   schools:7,  revenue:4680000,   yearlyBudget:22576.52,   monthlyBudget:6881.38,    totalBudget:6881.38 },
+  { name:'Mark Anthony P. Casio',          team:'5b. Quezon4B-Bicol',           schools:6,  revenue:4884100,   yearlyBudget:15521.36,   monthlyBudget:6293.45,    totalBudget:6293.45 },
+  { name:'Crystal Joy N. Marcaida',        team:'5b. Quezon4B-Bicol',           schools:6,  revenue:7583000,   yearlyBudget:83250.93,   monthlyBudget:11937.58,   totalBudget:11937.58 },
+  { name:'Mark Jhon Francis L. Rebullar',  team:'5b. Quezon4B-Bicol',           schools:20, revenue:8557300,   yearlyBudget:214476.98,  monthlyBudget:22873.08,   totalBudget:22873.08 },
+  { name:'Dorina Joyce A. Flores',         team:'5b. Quezon4B-Bicol',           schools:8,  revenue:2575000,   yearlyBudget:33864.79,   monthlyBudget:7822.07,    totalBudget:7822.07 },
+  { name:'Frances Elaine A. Bellen',       team:'5b. Quezon4B-Bicol',           schools:5,  revenue:555000,    yearlyBudget:33864.79,   monthlyBudget:7822.07,    totalBudget:7822.07 },
+  { name:'Sheia Dayne B. Porquia',         team:'5b. Quezon4B-Bicol',           schools:7,  revenue:4492400,   yearlyBudget:102723.19,  monthlyBudget:13560.27,   totalBudget:13560.27 },
+  { name:'Dan Mark D. Nunez',              team:'5b. Quezon4B-Bicol',           schools:8,  revenue:6018400,   yearlyBudget:22576.52,   monthlyBudget:6881.38,    totalBudget:6881.38 },
+  { name:'Tristan John D. Setias',         team:'6. Western Visayas',           schools:null, revenue:null,    yearlyBudget:116692.41,  monthlyBudget:14724.37,   totalBudget:14724.37 },
+  { name:'Darryl Jr., C. Fuentes',         team:'6. Western Visayas',           schools:3,  revenue:6246800,   yearlyBudget:93128.16,   monthlyBudget:12760.68,   totalBudget:12760.68 },
+  { name:'Jastine Joy P. Abalajon',        team:'6. Western Visayas',           schools:4,  revenue:4219000,   yearlyBudget:98772.29,   monthlyBudget:13231.02,   totalBudget:13231.02 },
+  { name:'Julls Bern L. Maglantay',        team:'6. Western Visayas',           schools:null, revenue:null,    yearlyBudget:141103.28,  monthlyBudget:16758.61,   totalBudget:16758.61 },
+  { name:'Kristene P. Farenas',            team:'6. Western Visayas',           schools:7,  revenue:5895000,   yearlyBudget:140948.06,  monthlyBudget:16745.67,   totalBudget:16745.67 },
+  { name:'Mary Ann S. Dayto',              team:'6. Western Visayas',           schools:3,  revenue:3940000,   yearlyBudget:191406.60,  monthlyBudget:20950.55,   totalBudget:20950.55 },
+  { name:'Jopet N. Toreteo',               team:'7. Central + Eastern Visayas', schools:11, revenue:8466084,   yearlyBudget:55876.90,   monthlyBudget:9656.41,    totalBudget:9656.41 },
+  { name:'May Faith C. Cañeda',            team:'7. Central + Eastern Visayas', schools:9,  revenue:4526100,   yearlyBudget:34288.10,   monthlyBudget:7857.34,    totalBudget:7857.34 },
+  { name:'Chazz Niña C. Corbeta',          team:'7. Central + Eastern Visayas', schools:7,  revenue:1695840,   yearlyBudget:336954.63,  monthlyBudget:33079.55,   totalBudget:33079.55 },
+  { name:'Marie Amashyrl D. Valle',        team:'7. Central + Eastern Visayas', schools:10, revenue:6044400,   yearlyBudget:39508.92,   monthlyBudget:8292.41,    totalBudget:8292.41 },
+  { name:'Jessa M. Caresosa',              team:'7. Central + Eastern Visayas', schools:12, revenue:5690200,   yearlyBudget:57852.34,   monthlyBudget:9821.03,    totalBudget:9821.03 },
+  { name:'Paul James B. Opana',            team:'7. Central + Eastern Visayas', schools:8,  revenue:5753600,   yearlyBudget:296316.88,  monthlyBudget:29693.07,   totalBudget:29693.07 },
+  { name:'Sophia Loren T. Maratas',        team:'7. Central + Eastern Visayas', schools:9,  revenue:7507200,   yearlyBudget:73204.38,   monthlyBudget:11100.37,   totalBudget:11100.37 },
+  { name:'Kristel P. Brillantes',          team:'8. North Mindanao',            schools:1,  revenue:6890000,   yearlyBudget:118526.75,  monthlyBudget:14877.23,   totalBudget:14877.23 },
+  { name:'Hanna Hazeline T. Concilacion',  team:'8. North Mindanao',            schools:5,  revenue:3325600,   yearlyBudget:169323.93,  monthlyBudget:19110.33,   totalBudget:19110.33 },
+  { name:'Cherry A. Cerilo',               team:'8. North Mindanao',            schools:8,  revenue:9221813,   yearlyBudget:143925.34,  monthlyBudget:16993.78,   totalBudget:16993.78 },
+  { name:'Joan G. Banzon',                 team:'8. North Mindanao',            schools:4,  revenue:8390147,   yearlyBudget:118526.75,  monthlyBudget:14877.23,   totalBudget:14877.23 },
+  { name:'Stepanie Jhoy O. Patoy',         team:'8. North Mindanao',            schools:null, revenue:null,    yearlyBudget:28220.66,   monthlyBudget:7351.72,    totalBudget:7351.72 },
+  { name:'Mary Cris E. Manlangit',         team:'8. North Mindanao',            schools:8,  revenue:10800000,  yearlyBudget:11288.26,   monthlyBudget:5940.69,    totalBudget:5940.69 },
+  { name:'Kathlyn Mae F. Apatan',          team:'8. North Mindanao',            schools:5,  revenue:2325800,   yearlyBudget:62085.44,   monthlyBudget:10173.79,   totalBudget:10173.79 },
+  { name:'Glenn Mae Monera',               team:'8. North Mindanao',            schools:null, revenue:null,    yearlyBudget:124170.88,  monthlyBudget:15347.57,   totalBudget:15347.57 },
+  { name:'Aubrey Rose Q. Alicante',        team:'8. North Mindanao',            schools:null, revenue:null,    yearlyBudget:118526.75,  monthlyBudget:14877.23,   totalBudget:14877.23 },
+  { name:'Lorenz Gleen P. Ruelan',         team:'9. South Mindanao',            schools:6,  revenue:9596800,   yearlyBudget:61415.20,   monthlyBudget:10117.93,   totalBudget:10117.93 },
+  { name:'Frezeal Mar T. Erasquin',        team:'9. South Mindanao',            schools:4,  revenue:2510000,   yearlyBudget:5644.13,    monthlyBudget:5470.34,    totalBudget:5470.34 },
+  { name:'Kimberly Anne I. Benaning',      team:'9. South Mindanao',            schools:3,  revenue:4354000,   yearlyBudget:53619.25,   monthlyBudget:9468.27,    totalBudget:9468.27 },
+  { name:'Jessa D. Calagbas',              team:'9. South Mindanao',            schools:2,  revenue:540000,    yearlyBudget:28220.66,   monthlyBudget:7351.72,    totalBudget:7351.72 },
+  { name:'Deven Kieth Saure',              team:'9. South Mindanao',            schools:7,  revenue:4998000,   yearlyBudget:45153.05,   monthlyBudget:8762.75,    totalBudget:8762.75 },
+  { name:'Jan Marchael B. Cobrador',       team:'9. South Mindanao',            schools:7,  revenue:10646500,  yearlyBudget:209397.26,  monthlyBudget:22449.77,   totalBudget:22449.77 },
+  { name:'Elaesa B. Mondelo',              team:'9. South Mindanao',            schools:3,  revenue:8880000,   yearlyBudget:62085.44,   monthlyBudget:10173.79,   totalBudget:10173.79 },
+  { name:'Hyo Mi B. Bastol',               team:'9. South Mindanao',            schools:2,  revenue:1500000,   yearlyBudget:18343.43,   monthlyBudget:6528.62,    totalBudget:6528.62 },
+];
+
+// CSTL sheet: exact values from cols 0,1,4,5,6,7,8,9,10
+const CSTL = [
+  { name:'Mark Ryan Aquino',           team:'1. North Luzon',               revAlloc:13152475,  revPct:0.035072, yearly:42086.27,   monthly:3507.19,  fixed:10000, total:13507.19 },
+  { name:'Eden G. Pitpitan',           team:'1. North Luzon',               revAlloc:13152475,  revPct:0.035072, yearly:42086.27,   monthly:3507.19,  fixed:10000, total:13507.19 },
+  { name:'Michael L. Esmino',          team:'2. Central Luzon',             revAlloc:29634465,  revPct:0.079022, yearly:94826.56,   monthly:7902.21,  fixed:10000, total:17902.21 },
+  { name:'Princess Maelene M. Aquino', team:'3. NCR R',                     revAlloc:23584900,  revPct:0.062891, yearly:75468.71,   monthly:6289.06,  fixed:10000, total:16289.06 },
+  { name:'Charity P. Mentigar',        team:'4. NCR South',                 revAlloc:14905246,  revPct:0.039746, yearly:47694.91,   monthly:3974.58,  fixed:10000, total:13974.58 },
+  { name:'Clarisse Janry Delmo',       team:'5a. CaLaBa',                   revAlloc:34422200,  revPct:0.091789, yearly:110146.71,  monthly:9178.89,  fixed:10000, total:19178.89 },
+  { name:'Adrianne Distor',            team:'5a. CaLaBa',                   revAlloc:34422200,  revPct:0.091789, yearly:110146.71,  monthly:9178.89,  fixed:10000, total:19178.89 },
+  { name:'Maricar C. Abcede',          team:'5b. Quezon4B-Bicol',           revAlloc:34665200,  revPct:0.092437, yearly:110924.28,  monthly:9243.69,  fixed:10000, total:19243.69 },
+  { name:'Resly B. Angeles',           team:'6. Western Visayas',           revAlloc:20300800,  revPct:0.054133, yearly:64960.01,   monthly:5413.33,  fixed:10000, total:15413.33 },
+  { name:'First Jane G. Piezas',       team:'7. Central + Eastern Visayas', revAlloc:26158809.5, revPct:0.069754, yearly:83704.90,  monthly:6975.41,  fixed:10000, total:16975.41 },
+  { name:'Crisyl S. Compendio',        team:'7. Central + Eastern Visayas', revAlloc:26158809.5, revPct:0.069754, yearly:83704.90,  monthly:6975.41,  fixed:10000, total:16975.41 },
+  { name:'Carmiline M. Kinol',         team:'8. North Mindanao',            revAlloc:43347860,  revPct:0.11559,  yearly:138707.70,  monthly:11558.97, fixed:10000, total:21558.97 },
+  { name:'Donna V. Olalo',             team:'9. South Mindanao',            revAlloc:20369766.67, revPct:0.054317, yearly:65180.69, monthly:5431.72,  fixed:10000, total:15431.72 },
+  { name:'Darlene Mhea L. Colong',     team:'9. South Mindanao',            revAlloc:20369766.67, revPct:0.054317, yearly:65180.69, monthly:5431.72,  fixed:10000, total:15431.72 },
+  { name:'Leslie Mae C. Barsobia',     team:'9. South Mindanao',            revAlloc:20369766.67, revPct:0.054317, yearly:65180.69, monthly:5431.72,  fixed:10000, total:15431.72 },
+];
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+const fmt  = v => '₱' + Math.round(v).toLocaleString('en-PH');
+const fmt2 = v => '₱' + v.toLocaleString('en-PH', {minimumFractionDigits:2, maximumFractionDigits:2});
+function initials(name) { return name.split(' ').filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join(''); }
+
+// ── CSO staff grid ────────────────────────────────────────────────────────────
+function renderCSO(filter) {
+  const grid = document.getElementById('cso-grid');
+  grid.innerHTML = '';
+  const data = filter === 'all' ? CSO : CSO.filter(c => c.team === filter);
+  let lastTeam = null;
+  data.forEach(c => {
+    if (c.team !== lastTeam) {
+      lastTeam = c.team;
+      const h = document.createElement('div'); h.className = 'rg-head'; h.textContent = c.team;
+      grid.appendChild(h);
+    }
+    const varMonthly = c.monthlyBudget - 5000;
+    const totalMonthly = c.monthlyBudget;
+    const trueYearly = totalMonthly * 12;
+    const d = document.createElement('div'); d.className = 'staff-card';
+    d.innerHTML = `
+      <div class="avatar av-cso">${initials(c.name)}</div>
+      <div class="st-info">
+        <div class="st-name">${c.name}</div>
+        <div class="st-area">${c.schools != null ? c.schools+' schools' : 'TBD'} · ${c.revenue ? fmt(c.revenue) : '—'} rev</div>
+        <div class="st-area" style="margin-top:3px;font-size:10.5px;">Variable: ${fmt2(varMonthly)}/mo</div>
+        <div class="st-area" style="font-size:10.5px;">Base: ₱5,000.00 &nbsp;→&nbsp; <strong>Total: ${fmt2(totalMonthly)}/mo</strong></div>
+      </div>
+      <div class="st-bud">
+        <div class="st-yr">${fmt(trueYearly)}/yr</div>
+        <div class="st-mo" style="color:var(--text-muted)">yearly</div>
+      </div>`;
+    grid.appendChild(d);
+  });
+}
+document.getElementById('cso-filter').addEventListener('change', e => renderCSO(e.target.value));
+renderCSO('all');
+
+// ── CSTL staff grid ───────────────────────────────────────────────────────────
+function renderCSTL() {
+  const grid = document.getElementById('cstl-grid');
+  grid.innerHTML = '';
+  let lastTeam = null;
+  CSTL.forEach(c => {
+    if (c.team !== lastTeam) {
+      lastTeam = c.team;
+      const h = document.createElement('div'); h.className = 'rg-head'; h.textContent = c.team;
+      grid.appendChild(h);
+    }
+    const varMonthly = c.monthly;
+    const totalMonthly = varMonthly + 10000;
+    const trueYearly = totalMonthly * 12;
+    const d = document.createElement('div'); d.className = 'staff-card';
+    d.innerHTML = `
+      <div class="avatar av-cstl">${initials(c.name)}</div>
+      <div class="st-info">
+        <div class="st-name">${c.name}</div>
+        <div class="st-area">Rev alloc: ${fmt(c.revAlloc)} (${(c.revPct*100).toFixed(2)}%)</div>
+        <div class="st-area" style="margin-top:3px;font-size:10.5px;">Variable: ${fmt2(varMonthly)}/mo</div>
+        <div class="st-area" style="font-size:10.5px;">Base: ₱10,000.00 &nbsp;→&nbsp; <strong>Total: ${fmt2(totalMonthly)}/mo</strong></div>
+      </div>
+      <div class="st-bud">
+        <div class="st-yr">${fmt(trueYearly)}/yr</div>
+        <div class="st-mo" style="color:var(--text-muted)">yearly</div>
+      </div>`;
+    grid.appendChild(d);
+  });
+}
+renderCSTL();
+
+// ── CSTL region table + chart ─────────────────────────────────────────────────
+const cstlRegions = {};
+CSTL.forEach(c => {
+  if (!cstlRegions[c.team]) cstlRegions[c.team] = { count:0, revAlloc:0, yearly:0, totalMonthly:0 };
+  cstlRegions[c.team].count++;
+  cstlRegions[c.team].revAlloc += c.revAlloc;
+  const totalMo = c.monthly + 10000;
+  cstlRegions[c.team].totalMonthly += totalMo;
+  cstlRegions[c.team].yearly += c.monthly * 12;
+});
+
+const tbody = document.getElementById('cstl-region-tbody');
+let tRev=0, tYr=0, tMo=0, tCnt=0;
+Object.entries(cstlRegions).forEach(([team,d])=>{
+  const pct = (d.revAlloc/375014740*100).toFixed(2);
+  const perCSTLYr = d.yearly/d.count;
+  const perCSTLMo = d.totalMonthly/d.count;
+  tRev+=d.revAlloc; tYr+=d.yearly; tMo+=d.totalMonthly; tCnt+=d.count;
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td class="rname">${team}</td><td style="text-align:right">${d.count}</td><td style="text-align:right">${fmt(d.revAlloc)}</td><td style="text-align:right">${pct}%</td><td style="text-align:right">${fmt(d.yearly)}</td><td style="text-align:right">${fmt(perCSTLMo)}</td><td style="text-align:right"><strong>${fmt(d.totalMonthly)}</strong></td>`;
+  tbody.appendChild(tr);
+});
+const totTr=document.createElement('tr');
+totTr.innerHTML=`<td>TOTAL</td><td style="text-align:right">${tCnt}</td><td style="text-align:right">${fmt(tRev)}</td><td style="text-align:right">100%</td><td style="text-align:right">${fmt(tYr)}</td><td style="text-align:right">—</td><td style="text-align:right">${fmt(tMo)}</td>`;
+tbody.appendChild(totTr);
+
+// ── Tab switching ─────────────────────────────────────────────────────────────
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  btn.classList.add('active');
+  window.dispatchEvent(new Event('resize'));
+}
+</script>
+
+<div class="tab-panel" id="panel-governance">
+<style>
+  .gov-hero { text-align: center; padding: 2.5rem 2.5rem 1.5rem; }
+  .gov-hero h2 { font-size: 1.7rem; font-weight: 700; color: var(--navy); margin-bottom: .4rem; }
+  .gov-hero p { font-size: .9rem; color: var(--text-sec); margin-bottom: .2rem; }
+  .gov-hero em { font-size: .82rem; color: var(--text-muted); }
+  .gov-tiers { max-width: 780px; margin: 0 auto; padding: 0 2.5rem 3rem; display: flex; flex-direction: column; gap: 1rem; }
+  .gov-tier-card { background: var(--surface); border-radius: 14px; padding: 1.3rem 1.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .gov-tier-card.green  { border: 1.5px solid #c3e6dc; }
+  .gov-tier-card.yellow { border: 1.5px solid #f5dfa0; }
+  .gov-tier-card.red    { border: 1.5px solid #f8b3b3; }
+  .gov-tier-req { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 5px; }
+  .gov-tier-card.green  .gov-tier-req { color: var(--teal); }
+  .gov-tier-card.yellow .gov-tier-req { color: #8a6200; }
+  .gov-tier-card.red    .gov-tier-req { color: #b91c1c; }
+  .gov-tier-approvers { font-size: 1.05rem; font-weight: 600; color: var(--navy); }
+  .gov-zone-badge { padding: .65rem 1.5rem; border-radius: 40px; font-size: .88rem; font-weight: 700; color: white; white-space: nowrap; flex-shrink: 0; min-width: 220px; text-align: center; }
+  .gov-zone-badge.green  { background: var(--teal); }
+  .gov-zone-badge.yellow { background: #d4a017; }
+  .gov-zone-badge.red    { background: #e53e3e; }
+  .gov-note { max-width: 780px; margin: 0 auto 1rem; padding: 0 2.5rem; }
+  .gov-note-inner { background: var(--s2); border-radius: var(--radius); padding: .8rem 1.1rem; font-size: 12.5px; color: var(--text-sec); line-height: 1.6; }
+  .gov-note-inner strong { color: var(--navy); }
+  .gov-legend { max-width: 780px; margin: 0 auto; padding: 0 2.5rem 2.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .gov-legend-item { display: flex; align-items: center; gap: .5rem; font-size: 12px; color: var(--text-sec); }
+  .gov-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .gov-dot.green  { background: var(--teal); }
+  .gov-dot.yellow { background: #d4a017; }
+  .gov-dot.red    { background: #e53e3e; }
+</style>
+
+<div class="gov-hero">
+  <h2>Approval Governance</h2>
+  <p>Tiered spending escalation map parsed dynamically via thresholds</p>
+  <em>Note: It will depend if we are in Soft or Hard Cap Approach</em>
+</div>
+
+<div class="gov-note">
+  <div class="gov-note-inner">
+    <strong>How it works:</strong> Spending requests are automatically routed to the appropriate approval chain based on deviation from the approved budget cap. Green Zone requests only need Manager sign-off. Yellow Zone triggers an additional Operations review. Red Zone escalates all the way to Country Lead.
+  </div>
+</div>
+
+<div class="gov-tiers">
+
+  <div class="gov-tier-card green">
+    <div>
+      <div class="gov-tier-req">Required Approver</div>
+      <div class="gov-tier-approvers">Manager</div>
+    </div>
+    <div class="gov-zone-badge green">Green Zone: Within Budget Cap</div>
+  </div>
+
+  <div class="gov-tier-card yellow">
+    <div>
+      <div class="gov-tier-req">Required Approvers</div>
+      <div class="gov-tier-approvers">Manager &rarr; Operations</div>
+    </div>
+    <div class="gov-zone-badge yellow">Yellow Zone: Up to 50% Above Cap</div>
+  </div>
+
+  <div class="gov-tier-card red">
+    <div>
+      <div class="gov-tier-req">Required Approvers</div>
+      <div class="gov-tier-approvers">Manager &rarr; Operations &rarr; Country Lead</div>
+    </div>
+    <div class="gov-zone-badge red">Red Zone: &gt;50% Above Cap</div>
+  </div>
+
+</div>
+
+<div class="gov-legend">
+  <div class="gov-legend-item"><div class="gov-dot green"></div> Green — on budget, manager approval only</div>
+  <div class="gov-legend-item"><div class="gov-dot yellow"></div> Yellow — 1–50% over cap, ops escalation required</div>
+  <div class="gov-legend-item"><div class="gov-dot red"></div> Red — &gt;50% over cap, country lead must sign off</div>
+</div>
+
+<style>
+  .exp-section { max-width: 980px; margin: 0 auto; padding: 0 2.5rem 3rem; }
+  .exp-section-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 1rem; padding-bottom: .6rem; border-bottom: 1.5px solid var(--border); }
+  .exp-table-wrap { overflow-x: auto; border-radius: 12px; border: .5px solid var(--border); }
+  .exp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .exp-table thead th {
+    background: var(--s2);
+    padding: 10px 14px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--text-sec);
+    border-bottom: .5px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .exp-table tbody td {
+    padding: 14px 14px;
+    border-bottom: .5px solid var(--border);
+    vertical-align: top;
+    line-height: 1.55;
+    color: var(--text-sec);
+    font-size: 13px;
+  }
+  .exp-table tbody tr:last-child td { border-bottom: none; }
+  .exp-table tbody tr:hover td { background: var(--s1); }
+  .exp-type-label { font-weight: 700; font-size: 13.5px; }
+  .exp-type-csf  { color: var(--purple); }
+  .exp-type-cac  { color: #c47a00; }
+  .exp-type-opex { color: var(--teal); }
+  .exp-type-rp   { color: var(--blue); }
+  .exp-trigger-badge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .exp-trigger-badge.green  { background: #e1f5f0; color: #04342c; }
+  .exp-trigger-badge.orange { background: #fef0e0; color: #7a3800; }
+  .exp-trigger-badge.gray   { background: var(--s2); color: var(--text-sec); }
+  .exp-amount { font-weight: 600; color: var(--navy); font-size: 13px; }
+  .exp-notes  { font-size: 12.5px; color: var(--text-muted); max-width: 280px; }
+  .exp-notes a { color: var(--blue); }
+</style>
+
+<div class="exp-section">
+  <div class="exp-section-title">Expense Type Reference</div>
+  <div class="exp-table-wrap">
+    <table class="exp-table">
+      <thead>
+        <tr>
+          <th style="min-width:140px">Expense Type</th>
+          <th>Requestor(s)</th>
+          <th style="min-width:220px">Trigger / Condition</th>
+          <th style="min-width:180px">Amount Criteria / Upper Limit</th>
+          <th style="min-width:260px">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="exp-type-label exp-type-csf">Client Support Fund (CSF)</span></td>
+          <td>Client Support Officer</td>
+          <td><span class="exp-trigger-badge green">Can be requested once a collection is made.</span></td>
+          <td><span class="exp-amount">Upper limit based on collection (15/20%)</span></td>
+          <td class="exp-notes">Represents the full CSF amount based on the 15/20% collection. This must be entirely remitted to the school as support, per the agreement or contract.</td>
+        </tr>
+        <tr>
+          <td><span class="exp-type-label exp-type-cac">Customer Acquisition Cost (CAC)</span></td>
+          <td>Account Officer</td>
+          <td><span class="exp-trigger-badge orange">Available to request/utilize if the deal is active in the pipeline (Sales Status 1-5).</span></td>
+          <td><span class="exp-amount">Based on the budget matrix (%)</span></td>
+          <td class="exp-notes">Internal expense fund utilized by the BD Team for acquiring prospective schools, upper limit in accordance with the budget matrix per role.</td>
+        </tr>
+        <tr>
+          <td><span class="exp-type-label exp-type-opex">Operational Allowance (OPEX)</span></td>
+          <td>Client Support Officer</td>
+          <td><span class="exp-trigger-badge green">Available to request/utilize once the deal is closed (Sales Status 6 - Closed).</span></td>
+          <td><span class="exp-amount">Based on the budget matrix (%)</span></td>
+          <td class="exp-notes">Internal expense fund utilized by the BD Team to provide promised support to existing client schools, upper limit in accordance with the budget matrix per role.</td>
+        </tr>
+        <tr>
+          <td><span class="exp-type-label exp-type-rp">Regional / Promotional</span></td>
+          <td>Head</td>
+          <td><span class="exp-trigger-badge gray">Regional Events</span></td>
+          <td><span class="exp-amount">Provided by company</span></td>
+          <td class="exp-notes">Promotional fund for regional events.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div></body>
+</html>
+
+```
